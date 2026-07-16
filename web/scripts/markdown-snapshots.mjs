@@ -9,7 +9,7 @@
  * against them.
  *
  * Usage: node ./scripts/markdown-snapshots.mjs <check|update>
- * 
+ *
  * Run `npm run build` first, then `update` to (re)create the snapshots or
  * `check` to compare the build output against them.
  */
@@ -55,20 +55,29 @@ await (MODE === "check" ? checkSnapshots() : updateSnapshots());
 async function checkSnapshots() {
   const staleSnapshots = await findStaleSnapshots();
   if (staleSnapshots.length > 0) {
-    console.error(`Stale markdown snapshots in ${MARKDOWN_SNAPSHOTS_DIR}:\n${staleSnapshots.join("\n - ")}`)
-    console.error(`\nPlease re-generate the markdown snapshots by running \`npm run update-markdown-snapshots\`.`)
+    console.error(
+      `Stale markdown snapshots in ${MARKDOWN_SNAPSHOTS_DIR}:\n${staleSnapshots.join("\n - ")}`,
+    );
+    console.error(
+      `\nPlease re-generate the markdown snapshots by running \`npm run update-markdown-snapshots\`.`,
+    );
   }
 
   const problems = [];
   for (const snapshotRelPath of snapshotRelPaths) {
     const builtFile = await readFileOrNull(BUILD_DIR, snapshotRelPath);
-    const snapshotFile = await readFileOrNull(MARKDOWN_SNAPSHOTS_DIR, snapshotRelPath);
+    const snapshotFile = await readFileOrNull(
+      MARKDOWN_SNAPSHOTS_DIR,
+      snapshotRelPath,
+    );
     if (builtFile === null) {
       problems.push(`missing file in build output: ${snapshotRelPath}`);
     } else if (snapshotFile === null) {
       problems.push(`missing file in snapshots: ${snapshotRelPath}`);
     } else if (builtFile !== snapshotFile) {
-      problems.push(`built file differs from snapshot file: ${snapshotRelPath}`);
+      problems.push(
+        `built file differs from snapshot file: ${snapshotRelPath}`,
+      );
     }
   }
 
@@ -112,11 +121,15 @@ async function findStaleSnapshots() {
   );
   assert(
     snapshotsDirExists,
-    `Markdown snapshots dir is missing: ${MARKDOWN_SNAPSHOTS_DIR}\nPlease run \`npm run update-markdown-snapshots\` first to generate initial snapshots.`
+    `Markdown snapshots dir is missing: ${MARKDOWN_SNAPSHOTS_DIR}\nPlease run \`npm run update-markdown-snapshots\` first to generate initial snapshots.`,
   );
 
-  for await (const globSnapshotRelPath of fs.glob("**/*", { cwd: MARKDOWN_SNAPSHOTS_DIR })) {
-    const stats = await fs.stat(path.join(MARKDOWN_SNAPSHOTS_DIR, globSnapshotRelPath));
+  for await (const globSnapshotRelPath of fs.glob("**/*", {
+    cwd: MARKDOWN_SNAPSHOTS_DIR,
+  })) {
+    const stats = await fs.stat(
+      path.join(MARKDOWN_SNAPSHOTS_DIR, globSnapshotRelPath),
+    );
     // `fs.glob` uses the platform's path separator, `snapshotRelPaths` uses "/".
     const snapshotRelPath = globSnapshotRelPath.split(path.sep).join("/");
     if (stats.isFile() && !snapshotRelPaths.includes(snapshotRelPath)) {
