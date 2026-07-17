@@ -17,8 +17,10 @@ module Wasp.Util
     indent,
     concatShortPrefixAndText,
     concatPrefixAndText,
+    alignColumns,
     insertAt,
     leftPad,
+    rightPad,
     trim,
     wrapString,
     zipMaps,
@@ -59,7 +61,7 @@ import qualified Data.ByteString as B
 import qualified Data.ByteString.Lazy as BSL
 import qualified Data.ByteString.UTF8 as BSU
 import Data.Char (isSpace, isUpper, toLower, toUpper)
-import Data.List (group, intercalate, sort)
+import Data.List (dropWhileEnd, group, intercalate, sort, transpose)
 import Data.List.Split (splitOn, wordsBy)
 import Data.Map (Map)
 import qualified Data.Map.Merge.Lazy as Map.Merge
@@ -181,11 +183,29 @@ concatPrefixAndText :: String -> String -> String
 concatPrefixAndText prefix text =
   if length (lines text) <= 1 then prefix ++ text else prefix ++ "\n" ++ indent 2 text
 
+-- | Given a table (list of list of strings), computes the maximum width of each
+-- column and pads each cell so that the column has the same width in every row.
+alignColumns :: [[String]] -> [String]
+alignColumns rows = renderRow <$> rows
+  where
+    renderRow = dropWhileEnd isSpace . intercalate "  " . zipWith padToWidth columnWidths
+    padToWidth width cell = cell ++ replicate (width - length cell) ' '
+    columnWidths = map (maximum . map length) $ transpose rows
+
 -- | Adds given element to the start of the given list until the list is of specified length.
 -- leftPad ' ' 4 "hi" == "  hi"
 -- leftPad ' ' 4 "hihihi" == "hihihi"
 leftPad :: a -> Int -> [a] -> [a]
-leftPad padElem n list = replicate (max 0 (n - length list)) padElem ++ list
+leftPad padElem n list = getPadding padElem n list ++ list
+
+-- | Adds given element to the end of the given list until the list is of specified length.
+-- rightPad ' ' 4 "hi" == "hi  "
+-- rightPad ' ' 4 "hihihi" == "hihihi"
+rightPad :: a -> Int -> [a] -> [a]
+rightPad padElem n list = list ++ getPadding padElem n list
+
+getPadding :: a -> Int -> [a] -> [a]
+getPadding padElem n str = replicate (max 0 (n - length str)) padElem
 
 -- | Inserts a given @theInsert@ list into the given @host@ list so that @theInsert@
 -- starts at index @idx@ in the @host@.
