@@ -29,13 +29,16 @@ assert(
   positionals.length === 1 && ["check", "update"].includes(positionals[0]),
   "node markdown-snapshots.mjs <check|update>",
 );
-const [MODE] = positionals;
 
+const [MODE] = positionals;
 const WEB_ROOT = path.resolve(import.meta.dirname, "..");
 const BUILD_DIR = path.join(WEB_ROOT, "build");
-const MARKDOWN_SNAPSHOTS_DIR = path.join(WEB_ROOT, "markdown-snapshots");
+const SNAPSHOTS_DIR = path.join(WEB_ROOT, "markdown-snapshots");
+
 const latestWaspVersion = waspVersions[0];
-const snapshotRelPaths = [
+
+/** Lists relative paths of all files we want to track in snapshot tests. */
+const SNAPSHOT_REL_PATHS = [
   // Universal index, including the blog and resources post collections.
   "llms.txt",
   // Docs index for the latest version.
@@ -53,25 +56,15 @@ const snapshotRelPaths = [
 await (MODE === "check" ? checkSnapshots() : updateSnapshots());
 
 async function checkSnapshots() {
-  const staleSnapshots = await findStaleSnapshots();
-  if (staleSnapshots.length > 0) {
-    console.error(
-      `Stale markdown snapshots in ${MARKDOWN_SNAPSHOTS_DIR}:${staleSnapshots.map((s) => `\n - ${s}`)}`,
-    );
-    console.error(
-      `Please re-generate the markdown snapshots by running \`npm run update-markdown-snapshots\`.\n`,
-    );
-  }
-
   const problems = [];
-  for (const snapshotRelPath of snapshotRelPaths) {
+  for (const snapshotRelPath of SNAPSHOT_REL_PATHS) {
     const builtFile = await readFileOrNull(BUILD_DIR, snapshotRelPath);
-    const snapshotFile = await readFileOrNull(
-      MARKDOWN_SNAPSHOTS_DIR,
-      snapshotRelPath,
-    );
+    const snapshotFile = await readFileOrNull(SNAPSHOTS_DIR, snapshotRelPath);
+
     if (builtFile === null) {
-      problems.push(`missing file in build output: ${snapshotRelPath}`);
+      problems.push(
+        `missing file in build output (stale snapshot?): ${snapshotRelPath}`,
+      );
     } else if (snapshotFile === null) {
       problems.push(`missing file in snapshots: ${snapshotRelPath}`);
     } else if (builtFile !== snapshotFile) {
@@ -92,51 +85,25 @@ async function checkSnapshots() {
     process.exit(1);
   }
 
-  console.log(`All ${snapshotRelPaths.length} markdown snapshots match.`);
+  console.log(`All ${SNAPSHOT_REL_PATHS.length} markdown snapshots match.`);
 }
 
 async function updateSnapshots() {
-  await fs.rm(MARKDOWN_SNAPSHOTS_DIR, { recursive: true, force: true });
+  await fs.rm(SNAPSHOTS_DIR, { recursive: true, force: true });
 
-  for (const snapshotRelPath of snapshotRelPaths) {
+  for (const snapshotRelPath of SNAPSHOT_REL_PATHS) {
     const snapshotContent = await readFileOrNull(BUILD_DIR, snapshotRelPath);
     assert(
       snapshotContent !== null,
       `Missing "${snapshotRelPath}" in build output. Run \`npm run build\` first, or update the snapshot list.`,
     );
-    const snapshotPath = path.join(MARKDOWN_SNAPSHOTS_DIR, snapshotRelPath);
+    const snapshotPath = path.join(SNAPSHOTS_DIR, snapshotRelPath);
     await fs.mkdir(path.dirname(snapshotPath), { recursive: true });
     await fs.writeFile(snapshotPath, snapshotContent);
   }
-  console.log(`Updated ${snapshotRelPaths.length} markdown snapshots.`);
+
+  console.log(`Updated ${SNAPSHOT_REL_PATHS.length} markdown snapshots.`);
   console.log("Review the changes with git before committing them.");
-}
-
-async function findStaleSnapshots() {
-  /** @type {string[]} */
-  const staleSnapshotRelPaths = [];
-  const snapshotsDirExists = await fs.access(MARKDOWN_SNAPSHOTS_DIR).then(
-    () => true,
-    () => false,
-  );
-  assert(
-    snapshotsDirExists,
-    `Markdown snapshots dir is missing: ${MARKDOWN_SNAPSHOTS_DIR}\nPlease run \`npm run update-markdown-snapshots\` first to generate initial snapshots.`,
-  );
-
-  for await (const globSnapshotRelPath of fs.glob("**/*", {
-    cwd: MARKDOWN_SNAPSHOTS_DIR,
-  })) {
-    const stats = await fs.stat(
-      path.join(MARKDOWN_SNAPSHOTS_DIR, globSnapshotRelPath),
-    );
-    // `fs.glob` uses the platform's path separator, `snapshotRelPaths` uses "/".
-    const snapshotRelPath = globSnapshotRelPath.split(path.sep).join("/");
-    if (stats.isFile() && !snapshotRelPaths.includes(snapshotRelPath)) {
-      staleSnapshotRelPaths.push(snapshotRelPath);
-    }
-  }
-  return staleSnapshotRelPaths;
 }
 
 /**
