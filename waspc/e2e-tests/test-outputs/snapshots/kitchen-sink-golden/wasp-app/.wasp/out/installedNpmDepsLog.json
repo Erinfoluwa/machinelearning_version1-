@@ -3,6 +3,10 @@
         "fromUser": {
             "dependencies": [
                 {
+                    "name": "@kitchen-sink/module",
+                    "version": "file:src/modules/kitchen-sink-module-0.0.1.tgz"
+                },
+                {
                     "name": "@tanstack/react-query",
                     "version": "~4.42.0"
                 },

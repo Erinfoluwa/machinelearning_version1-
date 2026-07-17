@@ -7,7 +7,16 @@ import {
 } from '../../_types/index.js'
 
 // PUBLIC API
-export type CustomSignup<Input extends Payload = never, Output extends Payload = Payload> = 
+// Generic action type for code that can't reference generated per-operation
+// types, e.g. Wasp modules. Less precise than the generated types: it knows
+// nothing about entities or auth, so the implementor describes the context.
+export type Action<Args = unknown, Result = unknown, Context = unknown> = (
+  args: Args,
+  context: Context,
+) => Result | Promise<Result>
+
+// PUBLIC API
+export type CustomSignup<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
     ],
@@ -16,27 +25,7 @@ export type CustomSignup<Input extends Payload = never, Output extends Payload =
   >
 
 // PUBLIC API
-export type CreateTask<Input extends Payload = never, Output extends Payload = Payload> = 
-  AuthenticatedActionDefinition<
-    [
-      _Task,
-    ],
-    Input,
-    Output
-  >
-
-// PUBLIC API
-export type UpdateTaskIsDone<Input extends Payload = never, Output extends Payload = Payload> = 
-  AuthenticatedActionDefinition<
-    [
-      _Task,
-    ],
-    Input,
-    Output
-  >
-
-// PUBLIC API
-export type DeleteCompletedTasks<Input extends Payload = never, Output extends Payload = Payload> = 
+export type CreateTask<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,
@@ -46,7 +35,7 @@ export type DeleteCompletedTasks<Input extends Payload = never, Output extends P
   >
 
 // PUBLIC API
-export type ToggleAllTasks<Input extends Payload = never, Output extends Payload = Payload> = 
+export type UpdateTaskIsDone<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,
@@ -56,7 +45,27 @@ export type ToggleAllTasks<Input extends Payload = never, Output extends Payload
   >
 
 // PUBLIC API
-export type RequestUppercaseText<Input extends Payload = never, Output extends Payload = Payload> = 
+export type DeleteCompletedTasks<Input extends Payload = never, Output extends Payload = Payload> =
+  AuthenticatedActionDefinition<
+    [
+      _Task,
+    ],
+    Input,
+    Output
+  >
+
+// PUBLIC API
+export type ToggleAllTasks<Input extends Payload = never, Output extends Payload = Payload> =
+  AuthenticatedActionDefinition<
+    [
+      _Task,
+    ],
+    Input,
+    Output
+  >
+
+// PUBLIC API
+export type RequestUppercaseText<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _UppercaseTextRequest,
@@ -66,7 +75,7 @@ export type RequestUppercaseText<Input extends Payload = never, Output extends P
   >
 
 // PUBLIC API
-export type TestingAction<Input extends Payload = never, Output extends Payload = Payload> = 
+export type TestingAction<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
     ],
@@ -75,17 +84,7 @@ export type TestingAction<Input extends Payload = never, Output extends Payload 
   >
 
 // PUBLIC API
-export type TaskToTaskUnspecified<Input extends Payload = never, Output extends Payload = Payload> = 
-  AuthenticatedActionDefinition<
-    [
-      _Task,
-    ],
-    Input,
-    Output
-  >
-
-// PUBLIC API
-export type TaskToTaskSatisfies<Input extends Payload = never, Output extends Payload = Payload> = 
+export type TaskToTaskUnspecified<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,
@@ -95,7 +94,7 @@ export type TaskToTaskSatisfies<Input extends Payload = never, Output extends Pa
   >
 
 // PUBLIC API
-export type TaskToTaskSpecified<Input extends Payload = never, Output extends Payload = Payload> = 
+export type TaskToTaskSatisfies<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,
@@ -105,7 +104,7 @@ export type TaskToTaskSpecified<Input extends Payload = never, Output extends Pa
   >
 
 // PUBLIC API
-export type VoidToStringAuth<Input extends Payload = never, Output extends Payload = Payload> = 
+export type TaskToTaskSpecified<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,
@@ -115,7 +114,17 @@ export type VoidToStringAuth<Input extends Payload = never, Output extends Paylo
   >
 
 // PUBLIC API
-export type VoidToStringNoAuth<Input extends Payload = never, Output extends Payload = Payload> = 
+export type VoidToStringAuth<Input extends Payload = never, Output extends Payload = Payload> =
+  AuthenticatedActionDefinition<
+    [
+      _Task,
+    ],
+    Input,
+    Output
+  >
+
+// PUBLIC API
+export type VoidToStringNoAuth<Input extends Payload = never, Output extends Payload = Payload> =
   UnauthenticatedActionDefinition<
     [
       _Task,
@@ -125,7 +134,7 @@ export type VoidToStringNoAuth<Input extends Payload = never, Output extends Pay
   >
 
 // PUBLIC API
-export type UnspecifiedToNumber<Input extends Payload = never, Output extends Payload = Payload> = 
+export type UnspecifiedToNumber<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,
@@ -135,7 +144,7 @@ export type UnspecifiedToNumber<Input extends Payload = never, Output extends Pa
   >
 
 // PUBLIC API
-export type BoolToStringAuth<Input extends Payload = never, Output extends Payload = Payload> = 
+export type BoolToStringAuth<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,
@@ -145,7 +154,7 @@ export type BoolToStringAuth<Input extends Payload = never, Output extends Paylo
   >
 
 // PUBLIC API
-export type BoolToStringNoAuth<Input extends Payload = never, Output extends Payload = Payload> = 
+export type BoolToStringNoAuth<Input extends Payload = never, Output extends Payload = Payload> =
   UnauthenticatedActionDefinition<
     [
       _Task,
@@ -155,7 +164,7 @@ export type BoolToStringNoAuth<Input extends Payload = never, Output extends Pay
   >
 
 // PUBLIC API
-export type BoolToVoidNoAuth<Input extends Payload = never, Output extends Payload = Payload> = 
+export type BoolToVoidNoAuth<Input extends Payload = never, Output extends Payload = Payload> =
   UnauthenticatedActionDefinition<
     [
       _Task,
@@ -165,7 +174,7 @@ export type BoolToVoidNoAuth<Input extends Payload = never, Output extends Paylo
   >
 
 // PUBLIC API
-export type BoolToVoidAuth<Input extends Payload = never, Output extends Payload = Payload> = 
+export type BoolToVoidAuth<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,
@@ -175,7 +184,17 @@ export type BoolToVoidAuth<Input extends Payload = never, Output extends Payload
   >
 
 // PUBLIC API
-export type JsActionWithArgs<Input extends Payload = never, Output extends Payload = Payload> = 
+export type JsActionWithArgs<Input extends Payload = never, Output extends Payload = Payload> =
+  AuthenticatedActionDefinition<
+    [
+      _Task,
+    ],
+    Input,
+    Output
+  >
+
+// PUBLIC API
+export type AddRandomTodo<Input extends Payload = never, Output extends Payload = Payload> =
   AuthenticatedActionDefinition<
     [
       _Task,

@@ -543,7 +543,14 @@
             "file",
             "sdk/wasp/client/crud/index.ts"
         ],
-        "ca3b06b6c04c38c69523f435f6a15e9984414b440648708ea7227cd619b2f918"
+        "daf5b9b7a1aeea8d7474d6dfc9814a818b52b74cd76e4a329297d03c2a7c8e5f"
+    ],
+    [
+        [
+            "file",
+            "sdk/wasp/client/crud/moduleTodos.ts"
+        ],
+        "ff7ad13982391f56b70dc3d0e636ca444dac310f94ffb184638f4a5bfb05565e"
     ],
     [
         [
@@ -599,7 +606,7 @@
             "file",
             "sdk/wasp/client/operations/actions/index.ts"
         ],
-        "8c3fb209aea2a3f6d34d14fcf0890f8cb1160386d13d27dbad8e1732fb79cd52"
+        "50b283de98b9baaf4bdcec4d4b02fcd7b1cc9a2222aff98f37f5b632f2d3bb89"
     ],
     [
         [
@@ -648,7 +655,7 @@
             "file",
             "sdk/wasp/client/operations/queries/index.ts"
         ],
-        "eb9aa4ec9cf229bbc301f84221085911177970c637a49472d0807ebc68e82a51"
+        "9ba2d448396b7b523695cf5377ae81626d697e36a03c6be23ced9733cde89acf"
     ],
     [
         [
@@ -683,7 +690,7 @@
             "file",
             "sdk/wasp/client/router/index.ts"
         ],
-        "e61b8ab2927705ef9b7f20d9e8e61c705b79fa402a59fe705096a999e959506d"
+        "80f30899de66a19462b6a8d70f3fdae8beef5fc4184fd58d55f3261b7e2109eb"
     ],
     [
         [
@@ -774,7 +781,7 @@
             "file",
             "sdk/wasp/client/vite/plugins/waspConfig.ts"
         ],
-        "b5db741e0d7b953cd7f6f70ace2172c35c8123bd4ff60c9d43a14bbb7a5bd03c"
+        "565f0335c7b8ffa5fd46b30bcfc6e18619a28cfea3a1090d995f142049e88d05"
     ],
     [
         [
@@ -788,7 +795,7 @@
             "file",
             "sdk/wasp/client/vite/virtual-files/files/routes.tsx"
         ],
-        "8b4c79cc0ed90c7f4af7c33de824b1020f4c5673fa446bb42d084a86d899f8e4"
+        "01ed619b3e528a8fa87711b7e7a8cb02026ccd75c59fc0a498526beaeee48d15"
     ],
     [
         [
@@ -935,7 +942,7 @@
             "file",
             "sdk/wasp/server/api/index.ts"
         ],
-        "e65877814b7326bb5abaa6f6f0f72ab21577188b861121722e6c595024d76265"
+        "1dfcd82a517768da47b4b74b1d5fa1a2b24fd9e339249750ba74948651ce5c51"
     ],
     [
         [
@@ -1047,7 +1054,14 @@
             "file",
             "sdk/wasp/server/crud/index.ts"
         ],
-        "7dda71528ee183839082ecfad97fb862b4ec2bced1d6539bec2d166387051442"
+        "1f1076ab609c6d37de4b2e45fe469b2742fadca78924beed6e3894e054dbe904"
+    ],
+    [
+        [
+            "file",
+            "sdk/wasp/server/crud/moduleTodos.ts"
+        ],
+        "0e3a897466dcb2f0eb12e944183c12bb73f165a8e75cc264dab29bc2c90cb352"
     ],
     [
         [
@@ -1152,7 +1166,14 @@
             "file",
             "sdk/wasp/server/jobs/index.ts"
         ],
-        "f5ddf0ebcd9ee5176b2b8434e7e5d7528d0b13a7aa8db9d23eef02aba4f1b956"
+        "5909fce9ffe2dcb953f0b81c1f89017fb369a090d7d5fb9e2fca6a9b6198f7f5"
+    ],
+    [
+        [
+            "file",
+            "sdk/wasp/server/jobs/moduleJob.ts"
+        ],
+        "b3879958822898c3313ebe0afe52039c3bdda426eff4814d977875f7de137c80"
     ],
     [
         [
@@ -1194,35 +1215,35 @@
             "file",
             "sdk/wasp/server/operations/actions/index.ts"
         ],
-        "760d1df6a9ebdf7cb9d784cb9a385bca03c4ea1969a11359355713cf9d60cdae"
+        "de408c93bd3713e01948f91df10171a5b5f603fce41da5fa8501bf9208ec29ef"
     ],
     [
         [
             "file",
             "sdk/wasp/server/operations/actions/types.ts"
         ],
-        "c039716c099edfdab89b3ffde5cff73326aaaa652994cecaef62374407740f35"
+        "1bfb80f5817fe361a1b15083c4fb0c97ac3484b1b6f7a9f366a28249f3d2655c"
     ],
     [
         [
             "file",
             "sdk/wasp/server/operations/index.ts"
         ],
-        "f273b0599556a529a244438678c149b1fafb75546611db405cafa4d3bbef3235"
+        "12fe494d5bf66832525a80006f2d65d523a3f9b52718da91737e92a3a6ab3c6c"
     ],
     [
         [
             "file",
             "sdk/wasp/server/operations/queries/index.ts"
         ],
-        "ce007cd6165791a8c06ad58fd1b7011e1fc29196fa20d97a15c51bd598c7dd6e"
+        "b5b4ace7f94204ddfaadd696a4df60360cf982218c82bf21c2b75086a25509e0"
     ],
     [
         [
             "file",
             "sdk/wasp/server/operations/queries/types.ts"
         ],
-        "b70715278fe2e841748f4a7e080963d63b56a56be8bc831facc409f196556767"
+        "548d8b1f0af04631d59bdfe2233003aba3054b91a0e8af07b0578fbf99f00034"
     ],
     [
         [
@@ -1299,7 +1320,7 @@
             "file",
             "sdk/wasp/src/components/FeatureContainer.tsx"
         ],
-        "c6cbfa3afcba062f19838327d1a23e017d830e9cd55dd30eaaa944d96b2ac714"
+        "455ed7e0124d63995e411755d8a0e68757b884344da79940d21e50d1bb32e699"
     ],
     [
         [
@@ -1731,9 +1752,23 @@
     [
         [
             "file",
+            "sdk/wasp/src/modules/kitchen-sink-module-0.0.1.tgz"
+        ],
+        "64f0525d7fa39f562d730d0fbd0b1a159cd1cdfe2b0878705f264c087ef50bb4"
+    ],
+    [
+        [
+            "file",
             "sdk/wasp/src/pages/CatchAllPage.tsx"
         ],
         "6555ae077424788ded578da7610e7202deff7feace2a0e76cf700dc1900b6a55"
+    ],
+    [
+        [
+            "file",
+            "sdk/wasp/src/pages/FullStackModuleApiPage.tsx"
+        ],
+        "7252a8807fb7312d63d192aa5f7ccf33933a9d9e8b550926fb2446c8a2d52dad"
     ],
     [
         [
@@ -1810,7 +1845,7 @@
             "file",
             "sdk/wasp/tsconfig.json"
         ],
-        "18da980b9549422f0750fa8d4f90fe2614f2a5aa6ef8e6828abdc257fe22266f"
+        "b782df6dd62288e0211f9c5f61eb6da65f6563ec7f2ab16401a726c18bb47dbf"
     ],
     [
         [
@@ -1894,7 +1929,21 @@
             "file",
             "server/rollup.config.js"
         ],
-        "630e078e18967e2f058ae9518e92b34db4d84174500173fce64a1d6ba3ce666b"
+        "00c54e77a8f5f43b09ae6edc84e7454f31ed310cf7b0a183e5e81f903daf7729"
+    ],
+    [
+        [
+            "file",
+            "server/rollupPackages.js"
+        ],
+        "c2ed958511b80cb417ef0049e6d14d02ae2ac214ae72e6a55f470b7be95a8465"
+    ],
+    [
+        [
+            "file",
+            "server/src/actions/addRandomTodo.ts"
+        ],
+        "c55ae5ddc15237890d3779692f7293797b7f7b645cf4a24ecfd33292e2093e08"
     ],
     [
         [
@@ -2172,6 +2221,13 @@
     [
         [
             "file",
+            "server/src/crud/moduleTodos.ts"
+        ],
+        "93de810961b57b56bfaee64f21c7597ff7971104b41410b3f1a6789c68182990"
+    ],
+    [
+        [
+            "file",
             "server/src/crud/tasks.ts"
         ],
         "ec3743598066198bc985071ef867d97c03ea2e8957e98f96320fab7821f1a293"
@@ -2188,7 +2244,14 @@
             "file",
             "server/src/jobs/core/allJobs.ts"
         ],
-        "b7f4360fe4b88dc2c8a41813a6f7e20e8c1285a6aaca96103f4666f1b571c4f3"
+        "772ff595a7cf7db73c79b2618c7d728f9a44b5dcb2b6e0d3a90445214df32465"
+    ],
+    [
+        [
+            "file",
+            "server/src/jobs/moduleJob.ts"
+        ],
+        "783f898117633446e5d861b5f202908ccf5c5a992e8e998a84bbd33ef6c5dc00"
     ],
     [
         [
@@ -2312,6 +2375,13 @@
     [
         [
             "file",
+            "server/src/queries/getTodoItems.ts"
+        ],
+        "3efbe1e3cd173d2f48a3ba47ac520371123aa62a402380e6bb4c259ea4ed0d53"
+    ],
+    [
+        [
+            "file",
             "server/src/queries/getTrueVoid.ts"
         ],
         "26259e17df51d0deaa9ec8b4fe0cfd8b91e515652a3f42feec52710a3b753237"
@@ -2321,7 +2391,7 @@
             "file",
             "server/src/routes/apis/index.ts"
         ],
-        "83ef7b37c5b37e337f8eebce4c8f2682811b4ec2ca870954cca51b1315637c09"
+        "3687e6d14af05373b300256de1bca12a271199207331ab6bccd5095d144710b2"
     ],
     [
         [
@@ -2349,7 +2419,14 @@
             "file",
             "server/src/routes/crud/index.ts"
         ],
-        "b66ff949dbdaa892a354f3a60dc59ce229323ef55fad38239f8b335ec1e71b8d"
+        "6aa27f2482d2dc0ed4c2c0f89863303e08c227a1da7f6acbb86ee4a133f9e362"
+    ],
+    [
+        [
+            "file",
+            "server/src/routes/crud/moduleTodos.ts"
+        ],
+        "564b7fe0394287ce17ebf13f89bfba92ac2bc8540a194b18e8b10f3882ad9fbf"
     ],
     [
         [
@@ -2364,6 +2441,13 @@
             "server/src/routes/index.js"
         ],
         "418a9575769e4b3d575e44a0d714d79ff8800f79c509775d57bf1a075bf7447f"
+    ],
+    [
+        [
+            "file",
+            "server/src/routes/operations/addRandomTodo.js"
+        ],
+        "c72b551c4994c2312ab49ff15eb22db59bb3df9199901974603db815a8869112"
     ],
     [
         [
@@ -2494,6 +2578,13 @@
     [
         [
             "file",
+            "server/src/routes/operations/getTodoItems.js"
+        ],
+        "99b195fcf2b5bb9818d87461e67c18756842e1ab35658897b75368ce379729eb"
+    ],
+    [
+        [
+            "file",
             "server/src/routes/operations/getTrueVoid.js"
         ],
         "f36205a7fb8905492aa6e86afcfed6ef6066969b9ba30a75417f9c94351777c1"
@@ -2503,7 +2594,7 @@
             "file",
             "server/src/routes/operations/index.js"
         ],
-        "dc4f461f5d6caa8be0295dbabd6ebf2607c532e6202c90f620bb65e88e69241d"
+        "f792537b45d33d814dc2ef6e4079038e9aebd54b887bc61cbcded45170383633"
     ],
     [
         [

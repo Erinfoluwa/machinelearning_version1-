@@ -95,6 +95,7 @@ wasp-app/.wasp/out/sdk/wasp/client/auth/slack.ts
 wasp-app/.wasp/out/sdk/wasp/client/auth/ui.ts
 wasp-app/.wasp/out/sdk/wasp/client/config.ts
 wasp-app/.wasp/out/sdk/wasp/client/crud/index.ts
+wasp-app/.wasp/out/sdk/wasp/client/crud/moduleTodos.ts
 wasp-app/.wasp/out/sdk/wasp/client/crud/operationsHelpers.ts
 wasp-app/.wasp/out/sdk/wasp/client/crud/tasks.ts
 wasp-app/.wasp/out/sdk/wasp/client/env.ts
@@ -404,6 +405,10 @@ wasp-app/.wasp/out/sdk/wasp/dist/client/crud/index.d.ts
 wasp-app/.wasp/out/sdk/wasp/dist/client/crud/index.d.ts.map
 wasp-app/.wasp/out/sdk/wasp/dist/client/crud/index.js
 wasp-app/.wasp/out/sdk/wasp/dist/client/crud/index.js.map
+wasp-app/.wasp/out/sdk/wasp/dist/client/crud/moduleTodos.d.ts
+wasp-app/.wasp/out/sdk/wasp/dist/client/crud/moduleTodos.d.ts.map
+wasp-app/.wasp/out/sdk/wasp/dist/client/crud/moduleTodos.js
+wasp-app/.wasp/out/sdk/wasp/dist/client/crud/moduleTodos.js.map
 wasp-app/.wasp/out/sdk/wasp/dist/client/crud/operationsHelpers.d.ts
 wasp-app/.wasp/out/sdk/wasp/dist/client/crud/operationsHelpers.d.ts.map
 wasp-app/.wasp/out/sdk/wasp/dist/client/crud/operationsHelpers.js
@@ -675,6 +680,10 @@ wasp-app/.wasp/out/sdk/wasp/dist/server/crud/index.d.ts
 wasp-app/.wasp/out/sdk/wasp/dist/server/crud/index.d.ts.map
 wasp-app/.wasp/out/sdk/wasp/dist/server/crud/index.js
 wasp-app/.wasp/out/sdk/wasp/dist/server/crud/index.js.map
+wasp-app/.wasp/out/sdk/wasp/dist/server/crud/moduleTodos.d.ts
+wasp-app/.wasp/out/sdk/wasp/dist/server/crud/moduleTodos.d.ts.map
+wasp-app/.wasp/out/sdk/wasp/dist/server/crud/moduleTodos.js
+wasp-app/.wasp/out/sdk/wasp/dist/server/crud/moduleTodos.js.map
 wasp-app/.wasp/out/sdk/wasp/dist/server/crud/tasks.d.ts
 wasp-app/.wasp/out/sdk/wasp/dist/server/crud/tasks.d.ts.map
 wasp-app/.wasp/out/sdk/wasp/dist/server/crud/tasks.js
@@ -735,6 +744,10 @@ wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/index.d.ts
 wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/index.d.ts.map
 wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/index.js
 wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/index.js.map
+wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/moduleJob.d.ts
+wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/moduleJob.d.ts.map
+wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/moduleJob.js
+wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/moduleJob.js.map
 wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/mySpecialJob.d.ts
 wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/mySpecialJob.d.ts.map
 wasp-app/.wasp/out/sdk/wasp/dist/server/jobs/mySpecialJob.js
@@ -1023,6 +1036,10 @@ wasp-app/.wasp/out/sdk/wasp/dist/src/pages/CatchAllPage.d.ts
 wasp-app/.wasp/out/sdk/wasp/dist/src/pages/CatchAllPage.d.ts.map
 wasp-app/.wasp/out/sdk/wasp/dist/src/pages/CatchAllPage.jsx
 wasp-app/.wasp/out/sdk/wasp/dist/src/pages/CatchAllPage.jsx.map
+wasp-app/.wasp/out/sdk/wasp/dist/src/pages/FullStackModuleApiPage.d.ts
+wasp-app/.wasp/out/sdk/wasp/dist/src/pages/FullStackModuleApiPage.d.ts.map
+wasp-app/.wasp/out/sdk/wasp/dist/src/pages/FullStackModuleApiPage.jsx
+wasp-app/.wasp/out/sdk/wasp/dist/src/pages/FullStackModuleApiPage.jsx.map
 wasp-app/.wasp/out/sdk/wasp/dist/src/pages/HomePage.d.ts
 wasp-app/.wasp/out/sdk/wasp/dist/src/pages/HomePage.d.ts.map
 wasp-app/.wasp/out/sdk/wasp/dist/src/pages/HomePage.jsx
@@ -1103,6 +1120,7 @@ wasp-app/.wasp/out/sdk/wasp/server/auth/oauth/redirect.ts
 wasp-app/.wasp/out/sdk/wasp/server/auth/user.ts
 wasp-app/.wasp/out/sdk/wasp/server/config.ts
 wasp-app/.wasp/out/sdk/wasp/server/crud/index.ts
+wasp-app/.wasp/out/sdk/wasp/server/crud/moduleTodos.ts
 wasp-app/.wasp/out/sdk/wasp/server/crud/tasks.ts
 wasp-app/.wasp/out/sdk/wasp/server/dbClient.ts
 wasp-app/.wasp/out/sdk/wasp/server/email/core/helpers.ts
@@ -1118,6 +1136,7 @@ wasp-app/.wasp/out/sdk/wasp/server/jobs/core/pgBoss/pgBoss.ts
 wasp-app/.wasp/out/sdk/wasp/server/jobs/core/pgBoss/pgBossJob.ts
 wasp-app/.wasp/out/sdk/wasp/server/jobs/core/pgBoss/types.ts
 wasp-app/.wasp/out/sdk/wasp/server/jobs/index.ts
+wasp-app/.wasp/out/sdk/wasp/server/jobs/moduleJob.ts
 wasp-app/.wasp/out/sdk/wasp/server/jobs/mySpecialJob.ts
 wasp-app/.wasp/out/sdk/wasp/server/jobs/mySpecialScheduledJob.ts
 wasp-app/.wasp/out/sdk/wasp/server/jobs/uppercaseTextJob.ts
@@ -1201,6 +1220,7 @@ wasp-app/.wasp/out/sdk/wasp/src/features/streaming/api.ts
 wasp-app/.wasp/out/sdk/wasp/src/features/streaming/pages/StreamingTestPage.tsx
 wasp-app/.wasp/out/sdk/wasp/src/features/streaming/streaming.wasp.ts
 wasp-app/.wasp/out/sdk/wasp/src/pages/CatchAllPage.tsx
+wasp-app/.wasp/out/sdk/wasp/src/pages/FullStackModuleApiPage.tsx
 wasp-app/.wasp/out/sdk/wasp/src/pages/HomePage.tsx
 wasp-app/.wasp/out/sdk/wasp/src/rpcTests/helpers.ts
 wasp-app/.wasp/out/sdk/wasp/src/rpcTests/operations/client.ts
@@ -1224,6 +1244,8 @@ wasp-app/.wasp/out/server/README.md
 wasp-app/.wasp/out/server/nodemon.json
 wasp-app/.wasp/out/server/package.json
 wasp-app/.wasp/out/server/rollup.config.js
+wasp-app/.wasp/out/server/rollupPackages.js
+wasp-app/.wasp/out/server/src/actions/addRandomTodo.ts
 wasp-app/.wasp/out/server/src/actions/boolToStringAuth.ts
 wasp-app/.wasp/out/server/src/actions/boolToStringNoAuth.ts
 wasp-app/.wasp/out/server/src/actions/boolToVoidAuth.ts
@@ -1263,9 +1285,11 @@ wasp-app/.wasp/out/server/src/auth/providers/oauth/oneTimeCode.ts
 wasp-app/.wasp/out/server/src/auth/providers/oauth/state.ts
 wasp-app/.wasp/out/server/src/auth/providers/oauth/types.ts
 wasp-app/.wasp/out/server/src/auth/providers/oauth/user.ts
+wasp-app/.wasp/out/server/src/crud/moduleTodos.ts
 wasp-app/.wasp/out/server/src/crud/tasks.ts
 wasp-app/.wasp/out/server/src/dbSeed.ts
 wasp-app/.wasp/out/server/src/jobs/core/allJobs.ts
+wasp-app/.wasp/out/server/src/jobs/moduleJob.ts
 wasp-app/.wasp/out/server/src/jobs/mySpecialJob.ts
 wasp-app/.wasp/out/server/src/jobs/mySpecialScheduledJob.ts
 wasp-app/.wasp/out/server/src/jobs/uppercaseTextJob.ts
@@ -1283,14 +1307,17 @@ wasp-app/.wasp/out/server/src/queries/getSerializedObjects.ts
 wasp-app/.wasp/out/server/src/queries/getTask.ts
 wasp-app/.wasp/out/server/src/queries/getTasks.ts
 wasp-app/.wasp/out/server/src/queries/getTextUppercaseRequests.ts
+wasp-app/.wasp/out/server/src/queries/getTodoItems.ts
 wasp-app/.wasp/out/server/src/queries/getTrueVoid.ts
 wasp-app/.wasp/out/server/src/routes/apis/index.ts
 wasp-app/.wasp/out/server/src/routes/auth/index.js
 wasp-app/.wasp/out/server/src/routes/auth/logout.ts
 wasp-app/.wasp/out/server/src/routes/auth/me.ts
 wasp-app/.wasp/out/server/src/routes/crud/index.ts
+wasp-app/.wasp/out/server/src/routes/crud/moduleTodos.ts
 wasp-app/.wasp/out/server/src/routes/crud/tasks.ts
 wasp-app/.wasp/out/server/src/routes/index.js
+wasp-app/.wasp/out/server/src/routes/operations/addRandomTodo.js
 wasp-app/.wasp/out/server/src/routes/operations/boolToStringAuth.js
 wasp-app/.wasp/out/server/src/routes/operations/boolToStringNoAuth.js
 wasp-app/.wasp/out/server/src/routes/operations/boolToVoidAuth.js
@@ -1309,6 +1336,7 @@ wasp-app/.wasp/out/server/src/routes/operations/getSerializedObjects.js
 wasp-app/.wasp/out/server/src/routes/operations/getTask.js
 wasp-app/.wasp/out/server/src/routes/operations/getTasks.js
 wasp-app/.wasp/out/server/src/routes/operations/getTextUppercaseRequests.js
+wasp-app/.wasp/out/server/src/routes/operations/getTodoItems.js
 wasp-app/.wasp/out/server/src/routes/operations/getTrueVoid.js
 wasp-app/.wasp/out/server/src/routes/operations/index.js
 wasp-app/.wasp/out/server/src/routes/operations/jsActionWithArgs.js
@@ -1341,6 +1369,7 @@ wasp-app/e2e-tests/tests/catch-all-route.spec.ts
 wasp-app/e2e-tests/tests/crud.spec.ts
 wasp-app/e2e-tests/tests/custom-apis.spec.ts
 wasp-app/e2e-tests/tests/custom-signup.spec.ts
+wasp-app/e2e-tests/tests/full-stack-modules.spec.ts
 wasp-app/e2e-tests/tests/helpers.ts
 wasp-app/e2e-tests/tests/lazy-loading.spec.ts
 wasp-app/e2e-tests/tests/mailcrab.ts
@@ -1443,6 +1472,7 @@ wasp-app/src/features/streaming/api.ts
 wasp-app/src/features/streaming/pages/StreamingTestPage.tsx
 wasp-app/src/features/streaming/streaming.wasp.ts
 wasp-app/src/pages/CatchAllPage.tsx
+wasp-app/src/pages/FullStackModuleApiPage.tsx
 wasp-app/src/pages/HomePage.tsx
 wasp-app/src/rpcTests/helpers.ts
 wasp-app/src/rpcTests/operations/client.ts

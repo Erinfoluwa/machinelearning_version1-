@@ -18,6 +18,7 @@ import { getTrueVoid as getTrueVoid_ext } from 'wasp/src/rpcTests/operations/def
 import { getAnyNoAuth as getAnyNoAuth_ext } from 'wasp/src/rpcTests/operations/definitions'
 import { getAnyAuth as getAnyAuth_ext } from 'wasp/src/rpcTests/operations/definitions'
 import { getAnyToNumberSpecified as getAnyToNumberSpecified_ext } from 'wasp/src/rpcTests/operations/definitions'
+import { getTodoItems as getTodoItems_ext } from '@kitchen-sink/module/queries'
 
 // PRIVATE API
 export type GetTasks_ext = typeof getTasks_ext
@@ -163,6 +164,19 @@ export const getAnyToNumberSpecified: AuthenticatedOperationFor<GetAnyToNumberSp
   createAuthenticatedOperation(
     getAnyToNumberSpecified_ext,
     {
+    },
+  )
+
+
+// PRIVATE API
+export type GetTodoItems_ext = typeof getTodoItems_ext
+
+// PUBLIC API
+export const getTodoItems: AuthenticatedOperationFor<GetTodoItems_ext> =
+  createAuthenticatedOperation(
+    getTodoItems_ext,
+    {
+      Task: prisma.task,
     },
   )
 
