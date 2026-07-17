@@ -15,7 +15,7 @@
 - [7. Adding Authentication](https://wasp.sh/docs/tutorial/auth.md)
 ### Data Model
 - [Entities](https://wasp.sh/docs/data-model/entities.md)
-#### Operationds
+#### Operations
 - [Overview](https://wasp.sh/docs/data-model/operations/overview.md)
 - [Queries](https://wasp.sh/docs/data-model/operations/queries.md)
 - [Actions](https://wasp.sh/docs/data-model/operations/actions.md)

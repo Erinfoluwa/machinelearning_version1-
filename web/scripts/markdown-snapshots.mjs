@@ -56,10 +56,10 @@ async function checkSnapshots() {
   const staleSnapshots = await findStaleSnapshots();
   if (staleSnapshots.length > 0) {
     console.error(
-      `Stale markdown snapshots in ${MARKDOWN_SNAPSHOTS_DIR}:\n${staleSnapshots.join("\n - ")}`,
+      `Stale markdown snapshots in ${MARKDOWN_SNAPSHOTS_DIR}:${staleSnapshots.map((s) => `\n - ${s}`)}`,
     );
     console.error(
-      `\nPlease re-generate the markdown snapshots by running \`npm run update-markdown-snapshots\`.`,
+      `Please re-generate the markdown snapshots by running \`npm run update-markdown-snapshots\`.\n`,
     );
   }
 
@@ -87,7 +87,7 @@ async function checkSnapshots() {
       console.error(`- ${problem}`);
     }
     console.error(
-      "\nYou can preview the changes by running `npm run update-markdown-snapshots`. Inspect the git diffs, and commit the results if they are intended.",
+      "You can preview the changes by running `npm run update-markdown-snapshots`. Inspect the git diffs, and commit the results if they are intended.",
     );
     process.exit(1);
   }
