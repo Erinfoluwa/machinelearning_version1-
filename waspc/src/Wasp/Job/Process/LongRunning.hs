@@ -32,7 +32,7 @@ import qualified Data.ByteString.Char8 as BSC
 import Data.Maybe (fromMaybe)
 import System.Directory (listDirectory)
 import System.FilePath ((</>))
-import System.IO.Error (catchIOError, isDoesNotExistError, tryIOError)
+import System.IO.Error (catchIOError, isDoesNotExistError, isPermissionError, tryIOError)
 import qualified System.Posix.Signals as Signals
 import Text.Read (readMaybe)
 #endif
@@ -216,7 +216,7 @@ waitForAsync action timeoutMicroseconds = do
 signalProcessGroupIfAlive :: Signals.Signal -> P.Pid -> IO ()
 signalProcessGroupIfAlive signal processGroupPid = do
   isAlive <- isProcessGroupAlive processGroupPid
-  when isAlive $ ignoreMissingProcessGroup $ Signals.signalProcessGroup signal processGroupPid
+  when isAlive $ ignoreDeadProcessGroup $ Signals.signalProcessGroup signal processGroupPid
 
 waitForProcessGroupExit :: P.Pid -> Int -> IO Bool
 waitForProcessGroupExit processGroupPid = waitForCondition $ not <$> isProcessGroupAlive processGroupPid
@@ -226,7 +226,7 @@ isProcessGroupAlive processGroupPid = do
   processGroupExists <-
     (Signals.signalProcessGroup Signals.nullSignal processGroupPid >> return True)
       `catchIOError` \ioErr ->
-        if isDoesNotExistError ioErr
+        if isProcessGroupGoneError ioErr
           then return False
           else ioError ioErr
   if not processGroupExists || not isLinux
@@ -274,10 +274,19 @@ parseLinuxProcStat procStat =
         processState : _parentPid : processGroupId : _ -> Just (processState, processGroupId)
         _ -> Nothing
 
-ignoreMissingProcessGroup :: IO () -> IO ()
-ignoreMissingProcessGroup action =
+ignoreDeadProcessGroup :: IO () -> IO ()
+ignoreDeadProcessGroup action =
   action `catchIOError` \ioErr ->
-    unless (isDoesNotExistError ioErr) $ ioError ioErr
+    unless (isProcessGroupGoneError ioErr) $ ioError ioErr
+
+-- ESRCH means the group is fully reaped, on every platform. Signalling a
+-- group whose members are all zombies succeeds on Linux (covered by the
+-- /proc scan above) but fails with EPERM on macOS: its kernel skips zombies
+-- and reports "no one to signal" as a permission error. We only signal
+-- groups we created, so EPERM never hides a live group.
+isProcessGroupGoneError :: IOError -> Bool
+isProcessGroupGoneError ioErr =
+  isDoesNotExistError ioErr || isPermissionError ioErr
 #endif
 
 waitForCondition :: IO Bool -> Int -> IO Bool
