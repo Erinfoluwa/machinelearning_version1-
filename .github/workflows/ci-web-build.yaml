@@ -1,0 +1,46 @@
+name: "Build - Web"
+
+on:
+  pull_request:
+    paths:
+      - "web/**"
+      - ".github/workflows/ci-web-build.yaml"
+
+concurrency:
+  group: web-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-web:
+    name: Build web and check markdown snapshots
+    runs-on: ubuntu-22.04
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Node
+        uses: jdx/mise-action@v4
+        with:
+          # We only need Node here, so we skip the rest of the Mise-defined
+          # tools (GHC, Cabal...) that `.github/actions/setup-tools` installs.
+          install_args: node
+
+      - name: Cache npm dependencies
+        uses: actions/setup-node@v6
+        with:
+          cache: npm
+          package-manager-cache: true
+
+      - name: Install web dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Build website
+        working-directory: web
+        run: npm run build
+
+      - name: Check markdown snapshots
+        working-directory: web
+        run: npm run check-markdown-snapshots
