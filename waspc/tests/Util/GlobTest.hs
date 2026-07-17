@@ -2,7 +2,7 @@ module Util.GlobTest where
 
 import qualified System.FilePath as FP
 import Test.Hspec (Spec, describe, it, shouldBe)
-import Wasp.Util.Glob (compileGlobPatterns, matchesAnyGlob)
+import Wasp.Util.Glob (compileGlobPatterns, dirAndDescendantsGlobs, matchesAnyGlob, recursiveFileGlobsWithExtensions)
 
 spec_GlobPatterns :: Spec
 spec_GlobPatterns =
@@ -34,3 +34,12 @@ spec_GlobPatterns =
       patterns `matchesAnyGlob` ("server" FP.</> "src" FP.</> "routes") `shouldBe` True
       patterns `matchesAnyGlob` ("server" FP.</> "src" FP.</> "routes" FP.</> "auth") `shouldBe` True
       patterns `matchesAnyGlob` "server" `shouldBe` False
+
+    it "builds recursive file globs for extensions" $ do
+      recursiveFileGlobsWithExtensions "src" [".ts", ".js"]
+        `shouldBe` ["src" FP.</> "**" FP.</> "*.ts", "src" FP.</> "**" FP.</> "*.js"]
+
+    it "builds exact and nested directory globs" $ do
+      let serverSrc = "server" FP.</> "src"
+      dirAndDescendantsGlobs serverSrc
+        `shouldBe` [serverSrc, serverSrc FP.</> "**" FP.</> "*"]
