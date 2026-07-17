@@ -13,7 +13,7 @@ import System.IO (hClose, openTempFile)
 import System.Info (os)
 import qualified System.Process as P
 import System.Timeout (timeout)
-import Test.Hspec (Spec, describe, expectationFailure, it, pendingWith, shouldBe, shouldReturn, shouldSatisfy)
+import Test.Hspec (Spec, describe, expectationFailure, it, shouldBe, shouldReturn, shouldSatisfy)
 import qualified Wasp.Job as J
 import qualified Wasp.Job.Process as Process
 import qualified Wasp.Job.Process.LongRunning as LongRunning
@@ -46,28 +46,29 @@ spec_LongRunningProcess =
         )
         `finally` removeFileIfExists portFilePath
 
-    it "kills process-group descendants after the root process exits" $ do
-      when (os == "mingw32") $ pendingWith "Independent root monitoring on Windows is deferred."
-      portFilePath <- makeTempPath "wasp-long-running-child-port"
-      chan <- newChan
-      longRunningProcess <- LongRunning.start (nodeScript $ exitingRootWithPortOwningChildScript portFilePath) J.Server chan
-      let cleanup = LongRunning.stop longRunningProcess >> removeFileIfExists portFilePath
-      ( do
-          waitUntil "child port file" $ doesFileExist portFilePath
-          port <- readFile portFilePath
-          maybeRootExit <- timeout (secondsToMicroSeconds 5) $ LongRunning.waitForRootExit longRunningProcess
-          maybeRootExit `shouldBe` Just ExitSuccess
-          LongRunning.pollRootExit longRunningProcess `shouldReturn` Just ExitSuccess
-          isPortAvailable port `shouldReturn` False
+    -- TODO: Windows Job Objects need separate root/tree handles; native supervisor work is out of scope here.
+    when (os /= "mingw32") $
+      it "kills process-group descendants after the root process exits" $ do
+        portFilePath <- makeTempPath "wasp-long-running-child-port"
+        chan <- newChan
+        longRunningProcess <- LongRunning.start (nodeScript $ exitingRootWithPortOwningChildScript portFilePath) J.Server chan
+        let cleanup = LongRunning.stop longRunningProcess >> removeFileIfExists portFilePath
+        ( do
+            waitUntil "child port file" $ doesFileExist portFilePath
+            port <- readFile portFilePath
+            maybeRootExit <- timeout (secondsToMicroSeconds 5) $ LongRunning.waitForRootExit longRunningProcess
+            maybeRootExit `shouldBe` Just ExitSuccess
+            LongRunning.pollRootExit longRunningProcess `shouldReturn` Just ExitSuccess
+            isPortAvailable port `shouldReturn` False
 
-          startedAt <- getCurrentTime
-          LongRunning.stop longRunningProcess
-          stoppedAt <- getCurrentTime
+            startedAt <- getCurrentTime
+            LongRunning.stop longRunningProcess
+            stoppedAt <- getCurrentTime
 
-          realToFrac (stoppedAt `diffUTCTime` startedAt) `shouldSatisfy` (< maxAcceptableStopSeconds)
-          isPortAvailable port `shouldReturn` True
-        )
-        `finally` cleanup
+            realToFrac (stoppedAt `diffUTCTime` startedAt) `shouldSatisfy` (< maxAcceptableStopSeconds)
+            isPortAvailable port `shouldReturn` True
+          )
+          `finally` cleanup
 
     when (os /= "mingw32") $
       it "interrupts the process so it can exit gracefully before being killed" $ do

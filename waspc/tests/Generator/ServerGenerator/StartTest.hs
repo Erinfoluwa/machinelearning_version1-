@@ -11,7 +11,7 @@ import System.FilePath ((</>))
 import System.IO (readFile')
 import System.Info (os)
 import System.Timeout (timeout)
-import Test.Hspec (Spec, describe, expectationFailure, it, pendingWith, shouldBe, shouldNotBe, shouldReturn)
+import Test.Hspec (Spec, describe, expectationFailure, it, shouldBe, shouldNotBe, shouldReturn)
 import qualified Wasp.Generator.ServerGenerator.Common as ServerGenerator.Common
 import Wasp.Generator.ServerGenerator.Start
   ( ServerEffect (..),
@@ -117,34 +117,35 @@ spec_ServerProcessController =
           isPortAvailable serverPort `shouldReturn` True
           clearServerPid fixture
 
-    it "cleans up a crashed server with a pipe-holding child before restarting it" $
-      withGeneratedAppDirFixture $ \fixture -> do
-        when (os == "mingw32") $ pendingWith "Independent root monitoring on Windows is deferred."
-        writeServerStartScript fixture crashingServerScript
-        chan <- newChan
-        controller <- newServerProcessController
-        generatedAppDir <- SP.parseAbsDir $ _generatedAppDirPath fixture
-        withAsync (startServer generatedAppDir controller chan) $ \controllerJob -> do
-          waitUntil "crashed server pid file" $ doesFileExist $ serverPidFilePath fixture
-          crashedPid <- readServerPid fixture
-          waitUntil "leftover process port file" $ doesFileExist $ leftoverPortFilePath fixture
-          leftoverPort <- trim <$> readFile' (leftoverPortFilePath fixture)
-          waitUntil "server crash" $ not <$> isProcessAlive crashedPid
-          waitUntil "leftover process port release" $ isPortAvailable leftoverPort
-          mapM_ removeFileIfExists [leftoverPidFilePath fixture, leftoverPortFilePath fixture]
+    -- TODO: Windows Job Objects need separate root/tree handles; native supervisor work is out of scope here.
+    when (os /= "mingw32") $
+      it "cleans up a crashed server with a pipe-holding child before restarting it" $
+        withGeneratedAppDirFixture $ \fixture -> do
+          writeServerStartScript fixture crashingServerScript
+          chan <- newChan
+          controller <- newServerProcessController
+          generatedAppDir <- SP.parseAbsDir $ _generatedAppDirPath fixture
+          withAsync (startServer generatedAppDir controller chan) $ \controllerJob -> do
+            waitUntil "crashed server pid file" $ doesFileExist $ serverPidFilePath fixture
+            crashedPid <- readServerPid fixture
+            waitUntil "leftover process port file" $ doesFileExist $ leftoverPortFilePath fixture
+            leftoverPort <- trim <$> readFile' (leftoverPortFilePath fixture)
+            waitUntil "server crash" $ not <$> isProcessAlive crashedPid
+            waitUntil "leftover process port release" $ isPortAvailable leftoverPort
+            mapM_ removeFileIfExists [leftoverPidFilePath fixture, leftoverPortFilePath fixture]
 
-          writeServerStartScript fixture loopingServerScript
-          clearServerPid fixture
-          notifySuccessfulCompileOrFail controller NoServerEffect
-          waitForServerStart fixture
-          newPid <- readServerPid fixture
-          newPid `shouldNotBe` crashedPid
-          readBundleCount fixture `shouldReturn` 2
-          newPort <- readServerPort fixture
+            writeServerStartScript fixture loopingServerScript
+            clearServerPid fixture
+            notifySuccessfulCompileOrFail controller NoServerEffect
+            waitForServerStart fixture
+            newPid <- readServerPid fixture
+            newPid `shouldNotBe` crashedPid
+            readBundleCount fixture `shouldReturn` 2
+            newPort <- readServerPort fixture
 
-          cancel controllerJob
-          isPortAvailable newPort `shouldReturn` True
-          clearServerPid fixture
+            cancel controllerJob
+            isPortAvailable newPort `shouldReturn` True
+            clearServerPid fixture
 
 newtype GeneratedAppDirFixture = GeneratedAppDirFixture
   { _generatedAppDirPath :: FilePath
